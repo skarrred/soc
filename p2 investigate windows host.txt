@@ -1,0 +1,8 @@
+-- open vb > set network attached to host only
+-- open wireshark in bg
+-- check both machine ip and ping both
+kali cmd
+    ping -i 0.002 (windows ip)
+
+root terminal kali
+    nmap -sS windows ip

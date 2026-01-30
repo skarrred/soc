@@ -1,0 +1,11 @@
+same as p6 for server setup
+same as p6 for client setup but add this below tcp section
+
+auth .* @(serverip)
+auth .* @@(serverip)
+
+server kali
+    tail -f /var/log/syslog
+client kali
+    logger -n (server ip) -P 514 "message"
+    

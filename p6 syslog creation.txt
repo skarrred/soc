@@ -1,0 +1,12 @@
+sudo apt update
+sudo apt install rsyslog
+sudo systemctl enable rsyslog
+sudo systemctl start rsyslog
+
+sudo nano /etc/rsyslog.conf
+-- uncomment udp tcp section
+ctrl x > yes > enter
+sudo systemctl restart rsyslog
+sudo ufw allow 514/tcp
+logger -n 127.0.0.1 P 514 "This message will be sent"
+tail -f /var/log/syslog

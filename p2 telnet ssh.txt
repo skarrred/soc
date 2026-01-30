@@ -1,0 +1,16 @@
+cmd
+    telnet
+    quit
+
+    sudo apt install busybox-static -y
+    sudo busybox telnetd -f -p 23
+    -- open Wire > loopback interface > tcp.port == 23
+    telnet localhost
+
+    sudo apt install openssh-server
+    sudo systemctl start ssh
+    sudo systemctl enable ssh
+    sudo systemctl status ssh
+    -- open Wire > loopback interface > tcp.port == 22
+    ssh localhost
+
